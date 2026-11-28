@@ -65,6 +65,21 @@
   .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
   .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px;}
 
+  /* GitHub card — vibrant banner at the very top, same in both schemes */
+  .ghcard{margin:18px 0 6px;border-radius:14px;padding:18px 22px;
+    background:linear-gradient(120deg,#f7b733 0%,#fc4a1a 130%);
+    color:#1b2a3a;box-shadow:0 6px 22px rgba(27,42,58,.28);
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;}
+  .ghcard .gh-eyebrow{font:700 .72rem "IBM Plex Mono",ui-monospace,Menlo,monospace;
+    letter-spacing:.14em;text-transform:uppercase;background:#1b2a3a;color:#f7b733;
+    padding:3px 10px;border-radius:999px;}
+  .ghcard .gh-text{flex:1 1 320px;font-size:1.02rem;line-height:1.45;margin:0;}
+  .ghcard .gh-text strong{font-weight:700;}
+  .ghcard .gh-btn{flex:0 0 auto;background:#1b2a3a;color:#fff;text-decoration:none;
+    font:600 .92rem "IBM Plex Mono",ui-monospace,Menlo,monospace;
+    padding:11px 20px;border-radius:999px;box-shadow:0 3px 10px rgba(27,42,58,.35);}
+  .ghcard .gh-btn:hover,.ghcard .gh-btn:focus{background:#000;}
+
   /* Gate demo */
   .gate{margin:36px auto 0;max-width:720px;text-align:left;background:var(--card);
     border:1.5px solid var(--line);border-radius:14px;padding:14px;}
@@ -178,6 +193,14 @@
     <span class="mono" style="align-self:center;">Scheme:</span>
     <button id="th-paper" class="on" type="button">Paper</button>
     <button id="th-midnight" type="button">Midnight</button>
+  </div>
+
+  <!-- GitHub card -->
+  <div class="ghcard">
+    <span class="gh-eyebrow">New · On GitHub</span>
+    <p class="gh-text"><strong>The Letter of Agency is now being developed in the open.</strong>
+      The white paper, the draft API, the FAQ and the essays — all in one public repository.</p>
+    <a class="gh-btn" href="https://github.com/digigeek/letter-of-agency">Explore the repo &#8594;</a>
   </div>
 
   <!-- 1. Hero -->
