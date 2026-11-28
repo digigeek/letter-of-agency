@@ -1,0 +1,7 @@
+# Never commit subscriber or operational data
+subscribers.csv
+*.csv
+comments-data/
+private/
+*.local
+.DS_Store

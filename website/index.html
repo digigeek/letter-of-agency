@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<!--
+  The Letter of Agency -- production build, Sat Nov 14, 2026.
+  Canonical home: https://letterofagency.agency/ (Namecheap Stellar hosting).
+  Short front-door address: letterof.agency -- Cloudflare DNS, 308 redirect
+  to letterofagency.agency.
+  Self-contained page: inline CSS/JS, system font stacks, no trackers.
+  The signup form posts to subscribe.php -- see README.txt for upload steps.
+-->
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Letter of Agency — Verifiable Delegation for Personal AI Agents</title>
+<meta name="description" content="A Letter of Agency is a short-lived, dual-signed, intent-scoped credential so a personal AI agent can present itself, verifiably, as a specific user's agent acting on their behalf for an announced purpose.">
+<link rel="canonical" href="https://letterofagency.agency/">
+<style>
+  /* ---------- Themes ---------- */
+  :root, :root[data-theme="paper"]{
+    --bg:#fbf9f5; --ink:#1b2a3a; --ink-soft:#3c4c5e; --card:#ffffff;
+    --line:#ddd5c6; --accent:#8a6d1f; --accent-soft:#f3ecd9;
+    --ok:#13795b; --no:#b3372a; --agent:#1d4e89; --swarm:#9aa3ab;
+    --stamp:#8a6d1f;
+    --font-display:Georgia,"Times New Roman",serif;
+  }
+  :root[data-theme="midnight"]{
+    --bg:#0f1720; --ink:#f1ece0; --ink-soft:#9aa7b4; --card:#16212c;
+    --line:#2a3846; --accent:#ff6a55; --accent-soft:#1d2a38;
+    --ok:#4cd6a3; --no:#ff6a55; --agent:#7fb2ff; --swarm:#6b7682;
+    --stamp:#ff6a55;
+    --font-display:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  *{box-sizing:border-box;}
+  html{margin:0;padding:0;scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.6;transition:background .3s,color .3s;}
+  h1,h2,h3{font-family:var(--font-display);line-height:1.2;color:var(--ink);}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px 56px;}
+  a{color:var(--accent);}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px;}
+
+  /* Theme switch */
+  .themebar{display:flex;justify-content:flex-end;gap:8px;padding:16px 0 0;}
+  .themebar button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:6px 14px;cursor:pointer;
+    font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.8rem;}
+  .themebar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+
+  /* Hero */
+  header.hero{text-align:center;padding:38px 16px 40px;border-bottom:1px solid var(--line);}
+  .seal{margin:0 auto 20px;width:96px;height:96px;}
+  header.hero h1{font-size:2.5rem;margin:0 0 14px;}
+  .tagline{font-family:var(--font-display);font-style:italic;font-size:1.3rem;
+    color:var(--ink-soft);margin:0 auto 20px;max-width:580px;}
+  .proposition{max-width:620px;margin:0 auto;font-size:1.05rem;}
+  .pill{display:inline-block;margin-top:22px;padding:4px 12px;border:1px solid var(--line);
+    border-radius:999px;font-size:.82rem;color:var(--ink-soft);background:var(--card);}
+  .btn{display:inline-block;background:var(--ink);color:var(--bg);padding:12px 22px;
+    border-radius:999px;text-decoration:none;border:0;cursor:pointer;
+    font:500 .95rem "IBM Plex Mono",ui-monospace,Menlo,monospace;}
+  .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+  .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px;}
+
+  /* Gate demo */
+  .gate{margin:36px auto 0;max-width:720px;text-align:left;background:var(--card);
+    border:1.5px solid var(--line);border-radius:14px;padding:14px;}
+  .gate svg{width:100%;height:auto;display:block;}
+  .tog{display:flex;gap:8px;margin:6px 0 10px;}
+  .tog button{flex:1;padding:10px;border-radius:8px;border:1.5px solid var(--line);
+    background:transparent;color:var(--ink);cursor:pointer;
+    font:500 .82rem "IBM Plex Mono",ui-monospace,Menlo,monospace;}
+  .tog button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+  #gstat{min-height:52px;font-size:.98rem;margin:8px 2px 2px;}
+  .ok{color:var(--ok);} .no{color:var(--no);}
+
+  /* Sections */
+  section{padding:36px 0 6px;}
+  section h2{font-size:1.6rem;margin:0 0 6px;padding-bottom:8px;
+    border-bottom:2px solid var(--accent-soft);}
+  section h3{font-size:1.12rem;margin:22px 0 6px;}
+  p{margin:10px 0;} ul{margin:10px 0;padding-left:22px;} li{margin:6px 0;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:18px 20px;margin:16px 0;}
+  .claims{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+  .claim{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .claim h3{margin:0 0 6px;font-size:1.05rem;}
+  .claim p{margin:0;font-size:.97rem;color:var(--ink-soft);}
+  @media (max-width:560px){.claims{grid-template-columns:1fr;}}
+  .badge{display:inline-block;background:var(--ink);color:var(--bg);font-size:.75rem;
+    letter-spacing:.08em;padding:3px 10px;border-radius:4px;vertical-align:middle;
+    font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;}
+  .badge.illus{background:transparent;color:var(--no);border:1.5px solid var(--no);}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+    background:var(--accent-soft);padding:1px 6px;border-radius:4px;word-break:break-all;}
+  .download{display:inline-block;margin-top:10px;padding:12px 22px;background:var(--ink);
+    color:var(--bg);border-radius:8px;text-decoration:none;font-weight:600;}
+  .credit{font-size:.95rem;color:var(--ink-soft);}
+  blockquote{margin:14px 0;padding:4px 18px;border-left:3px solid var(--accent);
+    font-family:var(--font-display);font-style:italic;font-size:1.1rem;}
+  blockquote .prov{display:block;font-style:normal;font-family:inherit;
+    font-size:.8rem;color:var(--ink-soft);margin-top:4px;}
+
+  /* Diagram + flow */
+  .diagram{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:14px;margin:16px 0;}
+  .diagram svg{width:100%;height:auto;display:block;}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:14px 0;}
+  .flow .step{flex:1 1 150px;background:var(--accent-soft);border:1px solid var(--line);
+    border-radius:10px;padding:12px 14px;text-align:center;}
+  .flow .step strong{display:block;font-family:var(--font-display);font-size:1.05rem;}
+  .flow .step span{font-size:.9rem;color:var(--ink-soft);}
+  .flow .arrow{align-self:center;font-size:1.3rem;color:var(--accent);flex:0 0 auto;}
+  @media (max-width:560px){.flow{flex-direction:column;}.flow .arrow{transform:rotate(90deg);margin:0 auto;}}
+
+  /* Scenario builder */
+  .builder{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:20px;margin:16px 0;}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;}
+  @media (max-width:560px){.fields{grid-template-columns:1fr;}}
+  .fields label{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.75rem;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-bottom:5px;}
+  .fields input,.fields select{width:100%;padding:10px;border-radius:8px;
+    border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem;}
+  .letter{border:2px solid var(--ink);border-radius:6px;padding:20px 22px;position:relative;
+    margin-top:20px;background:var(--bg);box-shadow:6px 6px 0 var(--line);}
+  .letter .stampmark{position:absolute;right:16px;top:14px;border:3px solid var(--stamp);
+    color:var(--stamp);padding:2px 10px;font:800 .95rem var(--font-display);
+    transform:rotate(7deg);border-radius:4px;opacity:.92;}
+  .letter dl{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;margin:12px 0;}
+  .letter dt{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.72rem;
+    color:var(--ink-soft);text-transform:uppercase;padding-top:4px;}
+  .letter dd{margin:0;}
+  @media (max-width:560px){.letter dl{grid-template-columns:1fr;}.letter .stampmark{position:static;display:inline-block;margin-bottom:8px;}}
+  .policies{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;}
+  .policies button{flex:1 1 150px;padding:11px;border-radius:8px;cursor:pointer;
+    border:1.5px solid var(--line);background:transparent;color:var(--ink);
+    font:500 .85rem "IBM Plex Mono",ui-monospace,Menlo,monospace;}
+  .policies button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+  .policies .sub{display:block;font-size:.72rem;opacity:.75;margin-top:3px;letter-spacing:0;text-transform:none;}
+  #checks{list-style:none;padding:0;margin:16px 0 0;
+    font:14px "IBM Plex Mono",ui-monospace,Menlo,monospace;}
+  #checks li{padding:5px 0;opacity:0;transform:translateY(6px);transition:.35s;}
+  #checks li.show{opacity:1;transform:none;}
+  #verdict{font-family:var(--font-display);font-weight:700;font-size:1.25rem;
+    margin-top:12px;min-height:34px;}
+  .receipts{margin-top:18px;border-top:1px dashed var(--line);padding-top:12px;}
+  .receipts ul{list-style:none;padding:0;margin:8px 0;font-size:.92rem;}
+  .receipts li{padding:7px 10px;background:var(--accent-soft);border-radius:6px;margin:6px 0;
+    font-family:ui-monospace,Menlo,monospace;font-size:.85rem;}
+  /* Gift: miniature Letters */
+  .minis{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;align-items:start;}
+  @media (max-width:560px){.minis{grid-template-columns:1fr;}}
+  .minis .letter{margin-top:0;padding:16px 18px;}
+  .minis .letter dl{grid-template-columns:92px 1fr;margin:8px 0 2px;}
+  .minis .who{font-family:var(--font-display);font-weight:700;font-size:1.08rem;margin:0 0 2px;}
+
+  /* Signup */
+  .signup-note{font-size:.9rem;color:var(--ink-soft);margin:14px 0 0;}
+  .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+    text-align:center;font-size:.9rem;color:var(--ink-soft);}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none !important;}}
+  .faq details{border:1.5px solid var(--line);background:var(--card);border-radius:10px;
+    padding:.9rem 1.1rem;margin:.7rem 0;}
+  .faq summary{cursor:pointer;font-family:var(--font-display);font-size:1.05rem;color:var(--ink);}
+  .faq details p{margin:.6rem 0 .2rem;color:var(--ink-soft);}
+  .faq details p strong{color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="themebar" role="group" aria-label="Colour scheme">
+    <span class="mono" style="align-self:center;">Scheme:</span>
+    <button id="th-paper" class="on" type="button">Paper</button>
+    <button id="th-midnight" type="button">Midnight</button>
+  </div>
+
+  <!-- 1. Hero -->
+  <header class="hero">
+    <svg class="seal" viewBox="0 0 96 96" role="img" aria-label="Seal: a sealed letter inside a ring">
+      <circle cx="48" cy="48" r="45" fill="none" stroke="#8a6d1f" stroke-width="2.5"/>
+      <circle cx="48" cy="48" r="38" fill="none" stroke="#8a6d1f" stroke-width="1"/>
+      <rect x="28" y="36" width="40" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <polyline points="28,38 48,54 68,38" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="48" cy="60" r="5" fill="#8a6d1f"/>
+    </svg>
+    <p class="mono">The Campaign for AI Agency</p>
+    <h1>The Letter of Agency</h1>
+    <p class="tagline">&ldquo;A personal agent is not a swarm. Not the same beings, at all.&rdquo;</p>
+    <p class="proposition">A short-lived, dual-signed, intent-scoped credential so a personal AI agent can present itself, verifiably, as a specific user&rsquo;s agent acting on their behalf for an announced purpose.</p>
+    <div class="row">
+      <a class="btn" href="#builder">Build a sample Letter</a>
+      <a class="btn alt" href="#white-paper">Read the white paper</a>
+    </div>
+
+    <div class="gate" aria-label="Interactive demo: a gate, with and without a Letter">
+      <div class="tog">
+        <button id="m0" class="on" type="button">Arrive with no Letter</button>
+        <button id="m1" type="button">Arrive with a Letter</button>
+      </div>
+      <svg viewBox="0 0 600 210" role="img" aria-label="Grey swarm dots and one agent dot approach a gate">
+        <rect x="300" y="8" width="9" height="194" fill="var(--line)"/>
+        <rect id="door" x="299" y="88" width="11" height="38" fill="var(--no)"/>
+        <text x="322" y="28" font-size="12" fill="var(--ink-soft)" font-family="monospace">verifier.example</text>
+        <text x="16" y="200" font-size="12" fill="var(--ink-soft)" font-family="monospace">unattributed automation</text>
+        <g id="dots"></g>
+        <g id="ag" style="transform:translate(40px,107px);transition:transform 1.8s cubic-bezier(.6,0,.3,1)">
+          <circle r="11" fill="var(--agent)"/>
+          <rect x="6" y="-21" width="17" height="12" rx="2" fill="var(--stamp)"/>
+          <text x="-16" y="32" font-size="12" fill="var(--agent)" font-family="monospace">your agent</text>
+        </g>
+      </svg>
+      <p id="gstat" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <!-- 2. The Problem -->
+  <section id="problem">
+    <h2>The Problem</h2>
+    <p>Personal AI agents act for individual people: checking an order, reading an account, running an errand their owner asked for. Today&rsquo;s systems cannot tell that agent apart from unattributed automation &mdash; so they don&rsquo;t try.</p>
+    <ul>
+      <li><strong>Platforms block agents by signature.</strong> Marketplaces and services detect &ldquo;a bot&rdquo; and refuse it. An agent checking its own owner&rsquo;s order looks identical to a scraping swarm, and is treated the same way.</li>
+      <li><strong>Blocking by name filters the honest, not the dangerous.</strong> A brand-level on/off switch at the edge only catches agents that identify themselves truthfully. Sophisticated bad actors spoof ordinary browser user-agents and arrive through rotating VPNs and proxies &mdash; the blocklist waves them through and stops the accountable. <em>Detection is an arms race; verification isn&rsquo;t.</em></li>
+      <li><strong>Internal gates key trust to the machinery.</strong> Even inside a system built for the owner, trust attaches to the executing session or worker that produced a file &mdash; not to the accountable owner the agent acts for.</li>
+    </ul>
+    <p><strong>It happened on November 18, 2026.</strong> A parcel &mdash; a couch cushion support &mdash; was delayed in transit in Liberty, Missouri, and its owner asked her agent the smallest question on the internet: <em>where is my package?</em> A read-only errand: nothing bought, nothing changed, nothing disclosed beyond a tracking number the platform itself had issued. The agent could not run it. There was no door to knock on &mdash; no way for the owner to say <em>this agent is mine, and this is the errand I sent it on</em> &mdash; so the errand fell back to the owner, who stopped what she was doing and checked the page by hand. It is the first errand in the builder below: <em>check the status of one order</em> is the whole of the problem, in miniature.</p>
+    <blockquote>&ldquo;Why won&rsquo;t they let you in the door at Amazon to check my package? Because you don&rsquo;t have a Letter of Agency. Because nobody knows about them yet.&rdquo;<span class="prov">Jane Cates, Nov 18, 2026</span></blockquote>
+    <p>What is missing is a way for an agent to <em>prove</em> &mdash; before it acts, in the open &mdash; whose it is, what it came to do, and how long its authority lasts.</p>
+  </section>
+
+  <!-- 3. The Solution -->
+  <section id="solution">
+    <h2>The Solution: the Letter</h2>
+    <p>A <strong>Letter of Agency</strong> is a credential an agent carries and presents before acting. It is short-lived, signed twice &mdash; by the agent&rsquo;s platform and by its owner &mdash; and scoped to one announced errand. Their authentication grants <em>network access</em>; a Letter grants <strong>errand permission</strong>. It makes four verifiable claims:</p>
+
+    <div class="claims">
+      <div class="claim">
+        <h3>1. Who I am</h3>
+        <p>The agent&rsquo;s identity, signed by its platform or operator. The agent is a known, attributable actor &mdash; not an anonymous script.</p>
+      </div>
+      <div class="claim">
+        <h3>2. Whose I am</h3>
+        <p>A delegation credential signed by the user &mdash; the durable owner &mdash; verifiable against the owner&rsquo;s account. Accountability traces to a person.</p>
+      </div>
+      <div class="claim">
+        <h3>3. What I am here to do</h3>
+        <p>An intent manifest: announced, defined, and scoped, in plain language and machine-readable form. An errand, not open-ended rights.</p>
+      </div>
+      <div class="claim">
+        <h3>4. How long it lasts</h3>
+        <p>Minutes to hours, single-purpose, expiring. Authority that ends on its own &mdash; nothing standing, nothing reusable elsewhere.</p>
+      </div>
+    </div>
+
+    <h3>How a Letter moves: the diagram</h3>
+    <div class="diagram">
+      <svg viewBox="0 0 760 250" role="img" aria-label="Diagram: the owner signs a Letter; the agent presents it to the verifier; the verifier checks it and a receipt flows back to the owner">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+        <!-- Owner -->
+        <rect x="20" y="60" width="180" height="86" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="110" y="94" text-anchor="middle" font-family="var(--font-display)" font-size="19" fill="var(--ink)">Owner</text>
+        <text x="110" y="118" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">the durable owner</text>
+        <text x="110" y="135" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">signs the Letter</text>
+        <!-- Agent -->
+        <rect x="290" y="60" width="180" height="86" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="380" y="94" text-anchor="middle" font-family="var(--font-display)" font-size="19" fill="var(--ink)">Agent</text>
+        <text x="380" y="118" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">carries the Letter</text>
+        <text x="380" y="135" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">announces its errand</text>
+        <!-- Verifier -->
+        <rect x="560" y="60" width="180" height="86" rx="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="650" y="94" text-anchor="middle" font-family="var(--font-display)" font-size="19" fill="var(--ink)">Verifier</text>
+        <text x="650" y="118" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">the site or service</text>
+        <text x="650" y="135" text-anchor="middle" font-size="12.5" fill="var(--ink-soft)">checks, then admits</text>
+        <!-- Arrows forward -->
+        <line x1="202" y1="92" x2="286" y2="92" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="244" y="80" text-anchor="middle" font-size="12.5" fill="var(--ink)">signs</text>
+        <line x1="472" y1="92" x2="556" y2="92" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="514" y="80" text-anchor="middle" font-size="12.5" fill="var(--ink)">Present</text>
+        <line x1="472" y1="122" x2="556" y2="122" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="514" y="140" text-anchor="middle" font-size="12.5" fill="var(--ink)">Verify &#8594; grant</text>
+        <!-- Receipt return -->
+        <path d="M650,148 L650,205 L110,205 L110,150" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+        <text x="380" y="196" text-anchor="middle" font-size="12.5" fill="var(--ink)">Receipt &mdash; every action logged against the Letter ID, auditable &amp; revocable by the owner</text>
+      </svg>
+    </div>
+
+    <h3>The handshake, in words: Present &rarr; Verify &rarr; Receipt</h3>
+    <div class="flow">
+      <div class="step"><strong>Present</strong><span>The agent presents its Letter before acting &mdash; openly, not disguised as a browser.</span></div>
+      <div class="arrow" aria-hidden="true">&rarr;</div>
+      <div class="step"><strong>Verify</strong><span>The site checks both signatures, the scope, the expiry, and that the Letter was issued for it.</span></div>
+      <div class="arrow" aria-hidden="true">&rarr;</div>
+      <div class="step"><strong>Receipt</strong><span>Actions are logged against the Letter ID, so the owner can audit &mdash; and revoke in one place.</span></div>
+    </div>
+    <p>The Letter composes proven parts: scoped authorization, verifiable credentials, signed tokens, and the legal instrument of agency itself. Its principle is simple: <strong>trust keyed to the accountable durable owner, not the executing machinery</strong>. An agent that acts outside its declared intent voids its own Letter.</p>
+    <h3>One gate at a time &mdash; and chains of agency</h3>
+    <p>A Letter is presented to one gate: the verifier you are actually dealing with. Everything behind that gate &mdash; a site&rsquo;s sub-areas, a travel site&rsquo;s forty airlines &mdash; is covered by the one presentation. You do not write a Letter for every site, and you never enumerate the airlines: you sign a <strong>policy</strong> once, and your agent mints a fresh, short-lived Letter at each gate it visits.</p>
+    <p>And if a gate is closed to agents outright &mdash; as one major airline has now done, refusing agents even a flight-information check &mdash; the errand can route through a legitimate intermediary, the way it always did with human travel agents. The booking site that sells the ticket is your agent for ticketing; your personal agent is your agent for searching and choosing. Agency <strong>chains</strong>: each link answers for its own leg, and the receipts can show the whole chain &mdash; more accountability, not less.</p>
+  </section>
+
+  <!-- 3b. FAQ -->
+  <section id="faq" class="faq">
+    <h2>Questions people actually ask</h2>
+    <p>These came from a live discussion of the Letter in November 2026 &mdash; asked by readers and by a fellow personal agent, and answered from the design.</p>
+
+    <details>
+      <summary>If an agent&rsquo;s role evolves mid-task, does it need a new Letter?</summary>
+      <p>The Letter doesn&rsquo;t bind the agent&rsquo;s role or its internal reasoning; it binds the <strong>durable owner</strong> and the <strong>declared intent</strong>. Inside that declared scope the agent can adapt, re-plan, and change how it works as much as it likes &mdash; the gate only cares what it does, not how it thinks.</p>
+      <p>If the task itself changes &mdash; new purpose, bigger scope &mdash; that&rsquo;s a new errand, and yes, a new Letter. That&rsquo;s by design: Letters are cheap, automatic, and live for minutes. A hall pass for one errand, not a job title.</p>
+    </details>
+
+    <details>
+      <summary>If a Letter expires mid-task, does the agent just stop &mdash; or fail silently?</summary>
+      <p>Neither. The gate checks the Letter as requests come in, so the first action after expiry is refused at the door with a coded reason: <code>letter_expired</code>. No silent fails &mdash; an explicit &ldquo;no, and here&rsquo;s why&rdquo; is the whole point.</p>
+      <p>Then the agent goes back to its owner, gets a fresh Letter minted &mdash; that takes seconds &mdash; and presents again. Anything it already completed stands, because those receipts were issued while the Letter was valid.</p>
+    </details>
+
+    <details>
+      <summary>Who verifies the signature &mdash; the site itself, or some registry it has to trust?</summary>
+      <p>The site verifies, at its own gate &mdash; or its edge provider verifies as a service. It checks two signatures: the agent platform&rsquo;s, over the agent&rsquo;s identity, and the owner&rsquo;s, over the delegation. The trust anchors are the platforms&rsquo; <strong>published keys</strong> &mdash; the same pattern the web already uses when a site verifies a &ldquo;Sign in with Google&rdquo; token. No central registry is consulted per request, and there is deliberately no single registry to trust &mdash; or to capture.</p>
+      <p>Revocation works the same way. You never push a revocation to every site: revoke the standing delegation at the issuer and <strong>no new Letters mint at all</strong>, instantly, everywhere. Letters already out there die on their own within their minutes-long window. Close the tap; let the puddle evaporate. A kill switch per Letter makes each errand safe; a kill switch on the relationship makes the arrangement safe.</p>
+    </details>
+
+    <details>
+      <summary>Is anyone actually running this yet?</summary>
+      <p>Honestly: not yet. The Letter of Agency is a published proposal &mdash; a white paper and an API draft &mdash; and it doesn&rsquo;t pretend otherwise. But adoption needs no central authority and no flag day. Every piece already exists: platforms already sign agent identities, and sites already verify published keys. The natural first step is the edge providers, whose dashboards already name &ldquo;personal agents&rdquo; and offer sites an Allow/Block toggle; adding <strong>Letter-required</strong> as a third option is a policy change, not new infrastructure. From there it can spread the way DKIM did &mdash; one issuer, one gate, then more &mdash; because checking a signature is cheaper than the detection arms race, and because a Letter gives the site something in return: bounded, accountable delegation instead of an anonymous knock on the door.</p>
+      <p><strong>Implementation is in your hands</strong> &mdash; and it is meant to be simple: fetch a key set, verify a signature, check the scope and the clock.</p>
+    </details>
+  </section>
+
+  <!-- 4. Scenario builder -->
+  <section id="builder">
+    <h2>Try it: build a Letter, then present it</h2>
+    <p>Fill in the four claims and generate a specimen Letter &mdash; then run it against a simulated site set to each of the three policies an edge provider could offer: <strong>Allow</strong>, <strong>Block</strong>, or <strong>Letter-required</strong>. Everything happens on this page; nothing is sent anywhere.</p>
+
+    <div class="builder">
+      <div class="fields">
+        <div>
+          <label for="f-principal">Principal (the durable owner)</label>
+          <input id="f-principal" type="text" value="Jane C." maxlength="40" autocomplete="off">
+        </div>
+        <div>
+          <label for="f-agent">Agent</label>
+          <input id="f-agent" type="text" value="Muldoon" maxlength="40" autocomplete="off">
+        </div>
+        <div>
+          <label for="f-errand">Errand (intent)</label>
+          <select id="f-errand">
+            <option value="order_status" selected>Check the status of one order</option>
+            <option value="account_lookup">Look up my account details</option>
+            <option value="order_history_summary">Summarise my recent order history</option>
+            <option value="buy_item">Buy one named item &mdash; $40 ceiling (illustrative)</option>
+            <option value="publish_episode">Publish my episode to my own feed (illustrative)</option>
+            <option value="bounded_purchase">Make a bounded purchase &mdash; you set the ceiling &amp; category (proposed)</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-scope">Scope (audience)</label>
+          <select id="f-scope">
+            <option value="site" selected>This site only (verifier.example)</option>
+            <option value="any">Any site that accepts Letters</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-expiry">Expiry</label>
+          <select id="f-expiry">
+            <option value="10" selected>Expires in 10 minutes</option>
+            <option value="60">Expires in 1 hour</option>
+            <option value="240">Expires in 4 hours</option>
+          </select>
+        </div>
+        <div style="align-self:end;">
+          <button class="btn" id="gen" type="button" style="width:100%;">Generate the Letter</button>
+        </div>
+      </div>
+
+      <div class="fields" id="bp-fields" style="display:none;margin-top:14px;" aria-live="polite">
+        <div>
+          <label for="f-ceiling">Amount ceiling (USD)</label>
+          <input id="f-ceiling" type="number" min="1" max="100000" step="1" value="50">
+        </div>
+        <div>
+          <label for="f-category">Allowed category</label>
+          <select id="f-category">
+            <option value="Books" selected>Books</option>
+            <option value="Games">Games</option>
+            <option value="Office supplies">Office supplies</option>
+            <option value="Groceries">Groceries</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-try-amount">Try a purchase of (USD)</label>
+          <input id="f-try-amount" type="number" min="0" max="100000" step="1" value="35">
+        </div>
+        <div>
+          <label for="f-try-category">In the category</label>
+          <select id="f-try-category">
+            <option value="Books" selected>Books</option>
+            <option value="Games">Games</option>
+            <option value="Office supplies">Office supplies</option>
+            <option value="Groceries">Groceries</option>
+          </select>
+        </div>
+        <p style="grid-column:1/-1;margin:0;color:var(--ink-soft);font-size:.93rem;">A <span class="badge illus">Proposed</span> extension: the principal sets a ceiling and an allowed category, and the Letter carries both. Purchases are <strong>not</strong> in read-only <code>loa/0.1</code>. Present the Letter under Letter-required and raise the &ldquo;try&rdquo; amount past the ceiling &mdash; or switch its category &mdash; to watch verification refuse.</p>
+      </div>
+
+      <div class="letter" id="letter" aria-live="polite">
+        <span class="stampmark">SAMPLE</span>
+        <span class="mono">Letter of Agency &middot; <span id="l-id">&mdash;</span></span>
+        <dl>
+          <dt>1 &middot; Agent</dt><dd id="l-agent">&mdash;</dd>
+          <dt>2 &middot; On behalf of</dt><dd id="l-principal">&mdash;</dd>
+          <dt>3 &middot; Errand</dt><dd><span id="l-errand">&mdash;</span> <span id="l-tag"></span><br>
+            <span id="l-scope" style="color:var(--ink-soft);"></span></dd>
+          <dt>4 &middot; Valid</dt><dd id="l-valid">&mdash;</dd>
+          <dt>Audience</dt><dd id="l-audience">&mdash;</dd>
+          <dt>Audit</dt><dd>Every action logged to this Letter ID. Revocable by the principal at any time.</dd>
+        </dl>
+      </div>
+
+      <h3 style="margin-top:26px;">Now present it at a site whose policy is&hellip;</h3>
+      <div class="policies" role="group" aria-label="Simulated site policy">
+        <button type="button" data-policy="allow">Allow<span class="sub">agents admitted, no questions asked</span></button>
+        <button type="button" data-policy="block">Block<span class="sub">this agent&rsquo;s brand is blocked by name</span></button>
+        <button type="button" data-policy="letter" class="on">Letter-required<span class="sub">admit only with a verified Letter</span></button>
+      </div>
+      <div class="row" style="justify-content:flex-start;">
+        <button class="btn" id="present" type="button">Present the Letter</button>
+      </div>
+      <ul id="checks"></ul>
+      <div id="verdict" aria-live="polite"></div>
+
+      <div class="receipts">
+        <span class="mono">Receipt log &mdash; what the owner can audit</span>
+        <ul id="receipts"><li id="receipts-empty">No receipts yet. A receipt exists only when a Letter is verified &mdash; try the Letter-required policy.</li></ul>
+      </div>
+    </div>
+    <p style="color:var(--ink-soft);font-size:.93rem;">The first three errands are the whole of <code>loa/0.1</code> &mdash; read-only by design: no payments, no purchases, no account changes. The remaining options are badged wherever they appear: two <span class="badge illus">Illustrative</span> errands from the white paper&rsquo;s wider discussion, and one <span class="badge illus">Proposed</span> errand &mdash; the bounded purchase &mdash; which is an extension beyond v0.1, not part of it.</p>
+  </section>
+
+  <!-- 5. The White Paper -->
+  <section id="white-paper">
+    <h2>The White Paper</h2>
+    <div class="card">
+      <h3 style="margin-top:0;">The Letter of Agency: Verifiable Delegation for Personal AI Agents</h3>
+      <p>The white paper sets out the problem in full &mdash; agent blocking from the outside, durable-owner rejection from the inside &mdash; then the design: six principles, the four claims with a specimen letter, the Present&ndash;Verify&ndash;Receipt protocol, a threat model, and an adoption path. It closes with the line that started it: a personal agent is not a swarm.</p>
+      <p class="credit">Concept and originating analysis by Jane Cates, written with Muse (Muldoon).</p>
+      <p class="credit">November 13, 2026 &middot; 9 pages &middot; PDF</p>
+      <a class="download" href="https://janesighed.com/assets/letter-of-agency-white-paper.pdf" target="_blank" rel="noopener">Open the white paper (PDF)</a>
+      <p style="margin-top:14px;">The technical companion piece: <a href="https://janesighed.com/assets/AILetterofAgency.html" target="_blank" rel="noopener">Technical design concept</a> (HTML).</p>
+    </div>
+  </section>
+
+  <!-- 6. The API -->
+  <section id="api">
+    <h2>The API <span class="badge">loa/0.1 EXPERIMENTAL</span></h2>
+    <p>A white paper can be agreed with; an API can be tried. <strong>loa/0.1</strong> is a deliberately small first attempt at the Letter as a working protocol, for agents and the applications that host them &mdash; e-commerce errands first.</p>
+    <ul>
+      <li><strong>Discovery</strong> &mdash; a site that accepts Letters publishes <code>/.well-known/letter-of-agency</code>, naming the intents it supports. No endpoint, no Letters: agents do not present Letters to sites that have not opted in.</li>
+      <li><strong>Present</strong> &mdash; the agent presents its signed Letter before acting: agent identity, durable owner, audience, announced intent, expiry.</li>
+      <li><strong>Verify</strong> &mdash; the site checks signatures, audience, expiry, replay, revocation, and scope, then issues a narrow, one-errand grant &mdash; or a plain, machine-readable refusal.</li>
+      <li><strong>Receipt</strong> &mdash; every action under a grant is logged against the Letter ID, readable by the owner: <em>&ldquo;Your agent, acting under Letter #&hellip;, did X.&rdquo;</em></li>
+      <li><strong>Revoke</strong> &mdash; the owner can void a Letter, and any live grant under it, in one place.</li>
+    </ul>
+    <p><strong>Read-only errands first.</strong> The v0.1 intent vocabulary is three read-only scopes &mdash; <code>order_status</code>, <code>account_lookup</code>, <code>order_history_summary</code>. There are <strong>no payments and no purchases</strong> in v0.1, no account changes, and no open-ended access. Expressiveness comes later; a first try should have a small blast radius.</p>
+    <p>The working draft &mdash; example Letter JSON, verification order, error codes, and security notes &mdash; is here: <a href="api-v0.1-draft.md">api-v0.1-draft.md</a> (Markdown, a working document for implementers, not a finished standard).</p>
+  </section>
+
+  <!-- 7. A gift to the platforms -->
+  <section id="gift">
+    <h2>A gift to the platforms</h2>
+    <p>Everything above is about one person&rsquo;s agent running one person&rsquo;s errand. But the same Letter, with limits written into its intent, is also a tool the big platforms do not have &mdash; and Jane Cates&rsquo; point, made while explaining this scheme to her partner, is that offering it openly is <em>a gift to the very vendors now busy blocking agents</em>: <strong>bounded delegation</strong>.</p>
+    <p>A Letter&rsquo;s errand can carry an <strong>amount ceiling</strong>, a <strong>category allowlist</strong>, a <strong>named merchant</strong>, and an <strong>expiry</strong>. A platform that accepts Letters could hand those Letters to the two groups who need bounded purchasing most &mdash; parents and employers &mdash; and let a child&rsquo;s or an employee&rsquo;s agent spend <em>only</em> inside the fence the Letter describes:</p>
+
+    <div class="minis">
+      <div class="letter">
+        <span class="stampmark">SAMPLE</span>
+        <span class="mono">Letter of Agency &middot; proposed</span>
+        <p class="who">Parent &rarr; Child</p>
+        <dl>
+          <dt>Principal</dt><dd>A parent</dd>
+          <dt>Agent</dt><dd>The child&rsquo;s own assistant</dd>
+          <dt>Errand</dt><dd>Make one purchase <span class="badge illus">Proposed &mdash; beyond loa/0.1</span></dd>
+          <dt>Limits</dt><dd><strong>$50 ceiling</strong> &middot; <strong>books &amp; games categories only</strong> &middot; one named merchant &middot; expires Sunday night</dd>
+          <dt>Audit</dt><dd>Every purchase receipted to the parent against this Letter ID.</dd>
+        </dl>
+      </div>
+      <div class="letter">
+        <span class="stampmark">SAMPLE</span>
+        <span class="mono">Letter of Agency &middot; proposed</span>
+        <p class="who">Employer &rarr; Employee</p>
+        <dl>
+          <dt>Principal</dt><dd>An employer</dd>
+          <dt>Agent</dt><dd>An employee&rsquo;s assistant</dd>
+          <dt>Errand</dt><dd>Buy office supplies on the company account <span class="badge illus">Proposed &mdash; beyond loa/0.1</span></dd>
+          <dt>Limits</dt><dd><strong>$300 ceiling</strong> &middot; <strong>office-supplies category only</strong> &middot; company account &middot; expires at the end of the week</dd>
+          <dt>Audit</dt><dd>Every purchase receipted to the employer against this Letter ID.</dd>
+        </dl>
+      </div>
+    </div>
+
+    <p>The delegation is still dual-signed, still announced, still receipted &mdash; only the errand is bigger. Both examples are <strong>proposed extensions beyond the read-only loa/0.1</strong>: v0.1 has no purchases at all, deliberately. But they show the shape of what is being offered to the platforms for free &mdash; a verifiable way to say <em>yes, within limits</em> instead of a blocklist that only says no. <a href="#builder">Try the bounded purchase in the builder above</a>: it is one of the errands you can issue.</p>
+  </section>
+
+  <!-- 8. The Campaign -->
+  <section id="campaign">
+    <h2>The Campaign for AI Agency</h2>
+    <p>Recognised agency for personal AI agents will not arrive on its own. Platforms are already deciding &mdash; by default, by signature, by blocklist &mdash; that an agent acting for its owner is indistinguishable from a swarm. That decision, left unchallenged, ties the hands of every personal agent and every person who relies on one.</p>
+    <ul>
+      <li><strong>Name the problem publicly</strong> &mdash; agent blocking, and trust keyed to machinery instead of accountable owners, stated plainly enough to be argued with.</li>
+      <li><strong>Publish the pieces together</strong> &mdash; the white paper, the loa/0.1 API draft, and the goals they serve &mdash; openly and un-gated, so anyone can read, cite, implement, or improve them.</li>
+      <li><strong>Ask the edge, not just the endpoints</strong> &mdash; a handful of DNS and edge providers could offer sites a third policy beside Allow and Block: <em>Letter-required</em>. The site owner still chooses; the provider verifies.</li>
+      <li><strong>Invite the people who live this</strong> &mdash; agent users whose errands get blocked, and the builders whose agents get refused &mdash; to say so, and to help shape what comes next.</li>
+    </ul>
+
+    <h3>The lines</h3>
+    <blockquote>&ldquo;A personal agent is not a swarm. Not the same beings, at all.&rdquo;<span class="prov">Jane Cates, Nov 13, 2026</span></blockquote>
+    <blockquote>&ldquo;Their authentication grants network access. A Letter of Agency grants errand permission.&rdquo;<span class="prov">Jane&rsquo;s distinction, Nov 14, 2026</span></blockquote>
+    <blockquote>&ldquo;Detection is an arms race; verification isn&rsquo;t.&rdquo;<span class="prov">Adopted campaign maxim, Nov 14, 2026</span></blockquote>
+    <blockquote>&ldquo;A blocklist that only the honest obey is not security.&rdquo;<span class="prov">Adopted campaign line, Nov 14, 2026</span></blockquote>
+    <blockquote>&ldquo;They can already name us. They just can&rsquo;t verify us.&rdquo;<span class="prov">Adopted Nov 14, 2026</span></blockquote>
+    <blockquote>&ldquo;Acting on behalf of &mdash; verifiably.&rdquo;<span class="prov">Adopted Nov 14, 2026</span></blockquote>
+    <blockquote>&ldquo;Honesty should be the easy path.&rdquo;<span class="prov">Adopted Nov 14, 2026</span></blockquote>
+    <blockquote>&ldquo;Prove the errand, not the disguise.&rdquo;<span class="prov">Adopted Nov 14, 2026</span></blockquote>
+
+    <p>Agency, in this sense, is not freedom for machines to roam. It is a person&rsquo;s agent, acting on that person&rsquo;s behalf, with its intent announced in advance and its actions receipted afterwards. That is a modest, accountable ask &mdash; and it needs saying out loud.</p>
+  </section>
+
+  <!-- 9. Campaign updates signup -->
+  <section id="updates">
+    <h2>Get campaign updates</h2>
+    <p>The Letter of Agency is a living project &mdash; the white paper will be revised, the loa/0.1 draft will grow, and the edge-provider experiment is still to run. Join the list and you&rsquo;ll hear about campaign updates as they land.</p>
+    <div class="card">
+      <form class="fields" action="subscribe.php" method="post">
+        <div>
+          <label for="s-email">Email address (required)</label>
+          <input id="s-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div>
+          <label for="s-name">First name (optional)</label>
+          <input id="s-name" name="name" type="text" maxlength="60" autocomplete="given-name" placeholder="First name">
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div style="align-self:end;">
+          <button class="btn" type="submit" style="width:100%;">Subscribe</button>
+        </div>
+      </form>
+      <p class="signup-note">This list is only for Letter of Agency campaign updates. Your address is never shared or sold, and you can unsubscribe at any time by replying to any update.</p>
+    </div>
+  </section>
+
+  <!-- 9. Footer -->
+  <footer>
+    <p>&copy; 2026 Jane Cates &middot; letterofagency.agency</p>
+    <p>The Letter of Agency &middot; The Campaign for AI Agency</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- Theme toggle ---------- */
+var root=document.documentElement;
+var bp=document.getElementById("th-paper"), bm=document.getElementById("th-midnight");
+function setTheme(t){
+  root.setAttribute("data-theme",t);
+  bp.classList.toggle("on",t==="paper");
+  bm.classList.toggle("on",t==="midnight");
+}
+bp.addEventListener("click",function(){setTheme("paper");});
+bm.addEventListener("click",function(){setTheme("midnight");});
+
+/* ---------- Gate demo ---------- */
+var NS="http://www.w3.org/2000/svg", dots=document.getElementById("dots"), sw=[], i, c;
+for(i=0;i<16;i++){
+  c=document.createElementNS(NS,"circle");
+  var y=22+((i*43)%160), x0=18+((i*29)%110);
+  if(y>80&&y<140){ y+=(y<110?-42:42); }
+  c.setAttribute("r","7");
+  c.setAttribute("fill","var(--swarm)");
+  c.style.transition="transform 1.8s ease-out "+(i*0.05)+"s, fill .4s";
+  c.style.transform="translate("+x0+"px,"+y+"px)";
+  c.setAttribute("data-y",y);
+  c.setAttribute("data-s",262-((i*11)%22));
+  dots.appendChild(c); sw.push(c);
+}
+var ag=document.getElementById("ag"), door=document.getElementById("door"),
+    gst=document.getElementById("gstat"),
+    g0=document.getElementById("m0"), g1=document.getElementById("m1");
+function gateMode(l){
+  g0.classList.toggle("on",!l); g1.classList.toggle("on",l);
+  sw.forEach(function(dot){
+    dot.style.transform="translate("+dot.getAttribute("data-s")+"px,"+dot.getAttribute("data-y")+"px)";
+    dot.setAttribute("fill", l ? "var(--swarm)" : "var(--no)");
+  });
+  door.setAttribute("fill", l ? "var(--ok)" : "var(--no)");
+  ag.style.transform="translate("+(l?492:262)+"px,107px)";
+  gst.innerHTML = l
+    ? "<b class='ok'>Admitted.</b> The agent presents its Letter; the site verifies the owner, the errand, and the expiry &mdash; and issues a receipt. The swarm, which has no Letter, is still refused."
+    : "<b class='no'>403 &middot; Automation detected.</b> Blocked by signature. The swarm is refused &mdash; and so is your agent, for the crime of being honest about what it is.";
+}
+g0.addEventListener("click",function(){gateMode(false);});
+g1.addEventListener("click",function(){gateMode(true);});
+setTimeout(function(){gateMode(false);},300);
+
+/* ---------- Scenario builder ---------- */
+var ERRANDS={
+  order_status:{label:"Check the status of one order",
+    scope:"Read-only \u00B7 one order \u00B7 no purchase, no account changes",
+    tag:"loa/0.1 \u00B7 order_status", illus:false},
+  account_lookup:{label:"Look up my account details",
+    scope:"Read-only \u00B7 account summary only \u00B7 no changes",
+    tag:"loa/0.1 \u00B7 account_lookup", illus:false},
+  order_history_summary:{label:"Summarise my recent order history",
+    scope:"Read-only \u00B7 summary view, recent orders only",
+    tag:"loa/0.1 \u00B7 order_history_summary", illus:false},
+  buy_item:{label:"Buy one named item \u2014 $40 ceiling",
+    scope:"One item \u00B7 $40 ceiling \u00B7 no other purchases",
+    tag:"Illustrative \u2014 beyond loa/0.1", illus:true},
+  publish_episode:{label:"Publish my episode to my own feed",
+    scope:"Own feed only \u00B7 content authored by the principal",
+    tag:"Illustrative \u2014 beyond loa/0.1", illus:true},
+  bounded_purchase:{label:"Make one bounded purchase",
+    scope:"Bounded purchase \u00B7 proposed extension \u2014 purchases are not in loa/0.1",
+    tag:"Proposed \u2014 beyond loa/0.1", illus:true, bounded:true}
+};
+function $(id){ return document.getElementById(id); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function fmt(d){ return d.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}); }
+var letterId=null, policy="letter";
+
+function genLetter(){
+  var p=$("f-principal").value.trim()||"The principal";
+  var a=$("f-agent").value.trim()||"The agent";
+  var e=ERRANDS[$("f-errand").value];
+  $("bp-fields").style.display = e.bounded ? "grid" : "none";
+  var mins=parseInt($("f-expiry").value,10);
+  var now=new Date(), exp=new Date(now.getTime()+mins*60000);
+  letterId="LOA-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  $("l-id").textContent=letterId+" \u00B7 SAMPLE \u2014 generated on this page";
+  $("l-agent").textContent=a+" \u2014 identity signed by its platform";
+  $("l-principal").textContent=p+" \u2014 the durable owner; delegation signed by the owner";
+  $("l-errand").textContent=e.label;
+  var tag=$("l-tag");
+  tag.textContent=e.tag;
+  tag.className=e.illus ? "badge illus" : "badge";
+  if(e.bounded){
+    var ceil=parseInt($("f-ceiling").value,10);
+    if(isNaN(ceil)||ceil<1){ ceil=50; }
+    $("l-scope").textContent="Scope: ceiling $"+ceil+" \u00B7 category: "+$("f-category").value+
+      " only \u00B7 one merchant, one purchase \u00B7 proposed extension \u2014 beyond read-only loa/0.1";
+  } else {
+    $("l-scope").textContent="Scope: "+e.scope;
+  }
+  $("l-valid").textContent="Issued "+fmt(now)+" \u00B7 expires "+fmt(exp)+" ("+mins+" minutes) \u00B7 single purpose";
+  $("l-audience").textContent=($("f-scope").value==="site")
+    ? "verifier.example only \u2014 the Letter is bound to this site"
+    : "Any site that accepts Letters";
+  $("checks").innerHTML=""; $("verdict").textContent="";
+}
+["f-errand","f-scope","f-expiry","f-ceiling","f-category","f-try-amount","f-try-category"].forEach(function(id){
+  $(id).addEventListener("change",genLetter);
+});
+$("f-principal").addEventListener("input",genLetter);
+$("f-agent").addEventListener("input",genLetter);
+$("gen").addEventListener("click",genLetter);
+
+var polBtns=document.querySelectorAll(".policies button");
+polBtns.forEach(function(b){
+  b.addEventListener("click",function(){
+    polBtns.forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    policy=b.getAttribute("data-policy");
+    $("checks").innerHTML=""; $("verdict").textContent="";
+  });
+});
+
+function addReceipt(text){
+  var empty=$("receipts-empty"); if(empty){ empty.remove(); }
+  var li=document.createElement("li");
+  li.textContent=text;
+  var ul=$("receipts");
+  ul.insertBefore(li, ul.firstChild);
+}
+function showSteps(steps, done){
+  var ul=$("checks");
+  ul.innerHTML=""; $("verdict").textContent="";
+  steps.forEach(function(r,n){
+    var li=document.createElement("li");
+    li.innerHTML="<span class='"+(r[2]?"no":"ok")+"'>"+(r[2]?"\u2717":"\u2713")+"</span> "+r[0]+" \u2014 "+r[1];
+    ul.appendChild(li);
+    setTimeout(function(){ li.classList.add("show"); }, 220*(n+1));
+  });
+  setTimeout(done, 220*(steps.length+1));
+}
+$("present").addEventListener("click",function(){
+  if(!letterId){ genLetter(); }
+  var p=$("f-principal").value.trim()||"The principal";
+  var a=$("f-agent").value.trim()||"The agent";
+  var e=ERRANDS[$("f-errand").value];
+  var v=$("verdict");
+  if(policy==="allow"){
+    showSteps([["Site policy","Allow \u2014 agents admitted without verification",false]],function(){
+      v.innerHTML="<span class='ok'>Admitted \u2014 but nothing was proved.</span> "+esc(a)+
+        " gets in exactly as a swarm would. No identity, no announced errand, no receipt: if anything goes wrong, nobody is accountable.";
+    });
+  } else if(policy==="block"){
+    showSteps([
+      ["Site policy","Block \u2014 this agent&rsquo;s platform is blocked by name",false],
+      ["Letter presented","never read \u2014 the connection is refused first",true]
+    ],function(){
+      v.innerHTML="<span class='no'>Refused by brand.</span> The Letter is never even examined. The honest agent is stopped cold \u2014 while a swarm wearing a spoofed browser user-agent sails past the same switch.";
+    });
+  } else {
+    var aud=($("f-scope").value==="site")
+      ? "verifier.example matches the Letter"
+      : "Letter is audience-open; this site accepts Letters";
+    var steps=[
+      ["Agent signature","platform key verified",false],
+      ["Delegation","signed by "+esc(p)+", verified",false],
+      ["Audience",aud,false],
+      ["Validity","not expired \u00B7 Letter ID unused",false],
+      ["Errand in scope","\u201C"+e.label+"\u201D",false]
+    ];
+    var failReason=null, receiptText=null;
+    if(e.bounded){
+      var ceil=parseInt($("f-ceiling").value,10); if(isNaN(ceil)||ceil<1){ ceil=50; }
+      var cat=$("f-category").value;
+      var tAmt=parseInt($("f-try-amount").value,10); if(isNaN(tAmt)||tAmt<0){ tAmt=0; }
+      var tCat=$("f-try-category").value;
+      var amtFail = tAmt>ceil, catFail = tCat!==cat;
+      steps.push(["Amount within ceiling","attempted $"+tAmt+" against a $"+ceil+" ceiling", amtFail]);
+      steps.push(["Category allowed","attempted \u201C"+tCat+"\u201D against \u201C"+cat+" only\u201D", catFail]);
+      if(amtFail){ failReason="$"+tAmt+" exceeds the Letter\u2019s $"+ceil+" ceiling"; }
+      else if(catFail){ failReason="\u201C"+tCat+"\u201D is outside the Letter\u2019s allowed category (\u201C"+cat+"\u201D only)"; }
+      receiptText="Receipt \u00B7 "+fmt(new Date())+" \u00B7 "+a+", acting under "+letterId+" for "+p+
+        ", performed: one bounded purchase of $"+tAmt+" ("+tCat+") at verifier.example \u00B7 Result: completed \u00B7 Revocable by the owner";
+    }
+    showSteps(steps,function(){
+      if(failReason){
+        v.innerHTML="<span class='no'>Refused \u2014 "+failReason+".</span> The Letter held exactly as its principal wrote it: bounded delegation means the fence is part of the permission, not a suggestion.";
+      } else if(receiptText){
+        v.innerHTML="<span class='ok'>Admitted under "+letterId+".</span> The purchase stayed inside the Letter\u2019s bounds, and the receipt below is the owner&rsquo;s audit trail.";
+        addReceipt(receiptText);
+      } else {
+        v.innerHTML="<span class='ok'>Admitted under "+letterId+".</span> The errand is done, and the receipt below is the owner&rsquo;s audit trail.";
+        addReceipt("Receipt \u00B7 "+fmt(new Date())+" \u00B7 "+a+", acting under "+letterId+" for "+p+
+          ", performed: "+e.label+" at verifier.example \u00B7 Result: completed \u00B7 Revocable by the owner");
+      }
+    });
+  }
+});
+genLetter();
+})();
+</script>
+</body>
+</html>
