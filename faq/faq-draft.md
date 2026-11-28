@@ -1,0 +1,34 @@
+# Letter of Agency — FAQ draft (from Reddit, Nov 21, 2026)
+
+**Status: DRAFT ONLY, for Jane's approval.** Written Nov 21, 2026, from the first two substantive questions on Jane's r/AI_Agents post (u/moss_in_it, letterof.agency). Both answers are the ones Jane already approved and used in-thread that evening — nothing here is new design, and nothing goes on the website or into white paper v1.1 until she says so.
+
+Source thread: Jane's post in r/AI_Agents, Nov 21, 2026; first commenter u/OwnNefariousness8484. Jane's in-thread replies are on record; the paste-ready versions below are the ones she said she loved / answered with.
+
+---
+
+## Q1. "The letter of agency feels like a digital notary for AI agents… but how does it handle dynamic roles? If an agent evolves mid-task, does it need a new letter?"
+
+**A:** The Letter doesn't bind the agent's role or its internal reasoning; it binds the durable owner and the declared intent. Inside that declared scope the agent can adapt, re-plan, and change how it works as much as it likes — the gate only cares what it does, not how it thinks.
+
+If the task itself changes — new purpose, bigger scope — that's a new errand, and yes, a new Letter. That's by design: Letters are cheap, automatic, and live for minutes. Think hall pass for one errand, not a job title.
+
+*Note: "a digital notary for AI agents" is the commenter's characterization — worth keeping as a gloss, not as the definition.*
+
+## Q2. "If a Letter expires mid-task, does the agent get kicked back to the door on the first click after the time expires?"
+
+**A:** It gets refused at the door — and not silently. The gate checks the Letter as requests come in, so the first action after expiry comes back with a coded refusal: `letter_expired`. No silent fails; an explicit "no, and here's why" is the whole point.
+
+Then the agent does what an errand-runner should do: it goes back to its owner, gets a fresh Letter minted — that takes seconds — and presents again. Anything it already completed stands, because those receipts were issued while the Letter was valid.
+
+---
+
+## Where this is filed
+
+- White paper v1.1 revision notes, item (h): first engagement (dynamic roles) was already filed; second engagement (expiry / `letter_expired`) added Nov 21, 2026, ~6:05 PM ET.
+- This draft is the "future FAQ" both questions were flagged for. Suggested next step, on Jane's say-so only: add these two as accordions on letterofagency.agency when she does tomorrow afternoon's (Sun Nov 22) website update, alongside the "One gate at a time — and chains of agency" block already built.
+
+## Q3 — Who verifies the signature — the site itself, or some registry it has to trust? (u/QuanTradin, r/AI_Agents, Nov 21, 2026)
+Answer (from the design): the SITE verifies, at its own gate (or its edge provider verifies as a service — the Letter-required policy). It checks two signatures: the agent platform's (over the agent's identity) and the principal's (over the delegation). Trust anchors are the platforms' PUBLISHED keys — the JWKS/DKIM pattern the web already uses (a site checking a "Sign in with Google" token verifies Google's signature against Google's published keys; no central registry is consulted per request, and no single registry exists to be a point of failure or control). The one optional lookup is revocation/status at the ISSUER (like OCSP for certificates) — and minutes-long expiry makes even that mostly moot. Driver's-license shape: the officer verifies the license at the stop; the DMV issued it and stands behind it, but is not phoned per stop.
+- FOLLOW-UP (u/QuanTradin, same evening): agreed the published-key shape means "the site needs nothing new beyond fetching a key set," and named the harder half: the OWNER's signature, because revocation has to reach every site before the credential expires — "so short lifetimes do most of the work there." Canonical response: correct, and the design leans on it deliberately — revocation is two-layered. (1) Stop issuance at the source: revoking the standing delegation at the platform means no new Letters mint at all, instantly, everywhere. (2) Outstanding Letters die on their own within their minutes-long window; sites that want belt-and-braces can check status at the issuer. You never push revocation to every site; you close the tap and let the puddle evaporate. The exposure window is bounded by the Letter lifetime — small, and stated honestly.
+- Q4 (u/Balugatangaka, overnight Nov 21-22): "it only works if sites actually agree to check these credentials. Is there anyone running this yet, or is it still just the white paper?" Honest canonical answer: still a published proposal — white paper + API draft; nobody operates it yet, and it doesn't pretend otherwise. But adoption doesn't require a central authority or everyone agreeing at once: (1) every piece already exists — platforms already sign agent identities, sites already verify published keys for Sign in with Google; (2) the natural first implementers are the edge providers — Cloudflare's dashboard already names "personal agents" with Allow/Block toggles, so "Letter-required" is a third policy option, not new infrastructure; (3) it spreads bilaterally — one issuer, one gate — because verification is cheaper than the detection arms race, and it gives platforms something (bounded, accountable delegation with limits) instead of asking a favour. DKIM spread the same way. Thread stats at the time: 1.3k views, 21 comments.
+- Q5 (u/Latter-Flounder-3835, r/agenticAI, Nov 22): "revocation seems like the hardest part. If an agent goes rogue or gets compromised mid-session, how fast does that state propagate to the relying parties?" Canonical answer (Jane's framing: enforcement is the vendor site's job; rogue = acting outside the LoA bounds; limits live in the Letter): the question assumes revocation must propagate — the design dissolves that. (1) A Letter is audience-bound: it exists at exactly one gate, so there is no population of relying parties holding copies; revoke once at the issuer and it is dead at the only place it could ever be presented. (2) Rogue behavior is bounded by the Letter itself: the gate checks scope per request and refuses out-of-scope actions on the spot — no revocation needed to stop them; in v0.1 scopes are read-only, so the worst case is reading what it was allowed to read. Purchase limits, when they come (proposed extension), are written into the Letter the same way. (3) Compromise: revoking the standing delegation at the platform stops all new Letters instantly; outstanding Letters expire within minutes — the propagation bound IS the Letter lifetime, stated honestly; a site wanting faster can check status at the issuer per request. (4) Receipts make the rogue interval auditable: everything done under a valid Letter is logged against its ID, so the blast radius is known, not guessed.

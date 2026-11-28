@@ -23,13 +23,17 @@ employee's, and every errand arrives with its permission stated up front.
 
 ## In this repository
 
-- **`white-paper/`** — the Letter of Agency white paper (v1.0, PDF)
+- **`white-paper/`** — the Letter of Agency white paper (v1.0, PDF), plus the working
+  revision notes toward v1.1
 - **`api/`** — the draft API specification (loa/0.1): a minimal HTTP + JSON interface
   (Present → Verify → Receipt). The Letter is a credential, not a protocol — it is
   transport-agnostic and can be carried inside other agent transports unchanged.
 - **`brand/`** — the brand kit (seal, palette, usage)
 - **`website/`** — the public campaign site source, as live at
   [letterofagency.agency](https://letterofagency.agency)
+- **`essays/`** — essays alongside the standard, starting with *Seen First as Threats*
+  by Jane Cates
+- **`faq/`** — the FAQ draft, being worked on in the open
 
 ## Status
 
