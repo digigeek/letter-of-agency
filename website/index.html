@@ -80,6 +80,21 @@
     padding:11px 20px;border-radius:999px;box-shadow:0 3px 10px rgba(27,42,58,.35);}
   .ghcard .gh-btn:hover,.ghcard .gh-btn:focus{background:#000;}
 
+  /* Demo gate card — ink banner under the GitHub card, same in both schemes */
+  .democard{margin:12px 0 6px;border-radius:14px;padding:18px 22px;
+    background:linear-gradient(120deg,#1b2a3a 0%,#2c4a63 130%);
+    color:#fbf9f5;box-shadow:0 6px 22px rgba(27,42,58,.28);
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;}
+  .democard .gh-eyebrow{font:700 .72rem "IBM Plex Mono",ui-monospace,Menlo,monospace;
+    letter-spacing:.14em;text-transform:uppercase;background:#8a6d1f;color:#fff;
+    padding:3px 10px;border-radius:999px;}
+  .democard .gh-text{flex:1 1 320px;font-size:1.02rem;line-height:1.45;margin:0;}
+  .democard .gh-text strong{font-weight:700;}
+  .democard .gh-btn{flex:0 0 auto;background:#f7b733;color:#1b2a3a;text-decoration:none;
+    font:600 .92rem "IBM Plex Mono",ui-monospace,Menlo,monospace;
+    padding:11px 20px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.35);}
+  .democard .gh-btn:hover,.democard .gh-btn:focus{background:#ffd35c;}
+
   /* Gate demo */
   .gate{margin:36px auto 0;max-width:720px;text-align:left;background:var(--card);
     border:1.5px solid var(--line);border-radius:14px;padding:14px;}
@@ -201,6 +216,15 @@
     <p class="gh-text"><strong>The Letter of Agency is now being developed in the open.</strong>
       The white paper, the draft API, the FAQ and the essays — all in one public repository.</p>
     <a class="gh-btn" href="https://github.com/digigeek/letter-of-agency">Explore the repo &#8594;</a>
+  </div>
+
+  <!-- Demo gate card -->
+  <div class="democard">
+    <span class="gh-eyebrow">Live &middot; A working gate</span>
+    <p class="gh-text"><strong>Someone is running it now.</strong>
+      A demonstration gate is live: knock with no Letter and be refused, then mint one and present it.
+      Real Ed25519 signatures, real refusals &mdash; expired, replayed, out of scope.</p>
+    <a class="gh-btn" href="https://demo.letterofagency.agency">Knock on the gate &#8594;</a>
   </div>
 
   <!-- 1. Hero -->
@@ -355,7 +379,7 @@
 
     <details>
       <summary>Is anyone actually running this yet?</summary>
-      <p>Honestly: not yet. The Letter of Agency is a published proposal &mdash; a white paper and an API draft &mdash; and it doesn&rsquo;t pretend otherwise. But adoption needs no central authority and no flag day. Every piece already exists: platforms already sign agent identities, and sites already verify published keys. The natural first step is the edge providers, whose dashboards already name &ldquo;personal agents&rdquo; and offer sites an Allow/Block toggle; adding <strong>Letter-required</strong> as a third option is a policy change, not new infrastructure. From there it can spread the way DKIM did &mdash; one issuer, one gate, then more &mdash; because checking a signature is cheaper than the detection arms race, and because a Letter gives the site something in return: bounded, accountable delegation instead of an anonymous knock on the door.</p>
+      <p>Yes &mdash; one gate so far, and it&rsquo;s open to anyone. A working demonstration gate runs at <a href="https://demo.letterofagency.agency">demo.letterofagency.agency</a>: it verifies real Ed25519 signatures, checks the audience, the scope and the clock, refuses a Letter presented twice, and issues a signed receipt &mdash; the full Present &rarr; Verify &rarr; Receipt handshake from the API draft. The demo mints specimen Letters so visitors can knock; the verification itself is the real thing. Beyond the demo, the Letter of Agency is a published proposal &mdash; a white paper and an API draft &mdash; and it doesn&rsquo;t pretend otherwise. But adoption needs no central authority and no flag day. Every piece already exists: platforms already sign agent identities, and sites already verify published keys. The natural first step is the edge providers, whose dashboards already name &ldquo;personal agents&rdquo; and offer sites an Allow/Block toggle; adding <strong>Letter-required</strong> as a third option is a policy change, not new infrastructure. From there it can spread the way DKIM did &mdash; one issuer, one gate, then more &mdash; because checking a signature is cheaper than the detection arms race, and because a Letter gives the site something in return: bounded, accountable delegation instead of an anonymous knock on the door.</p>
       <p><strong>Implementation is in your hands</strong> &mdash; and it is meant to be simple: fetch a key set, verify a signature, check the scope and the clock.</p>
     </details>
   </section>
